@@ -32,7 +32,8 @@ export class Client {
         throw new Error(`GET ${path} failed: ${res.status}`);
       }
       await sleep(delay);
-      delay *= 2;
+      // Cap the backoff so a long outage does not stall the caller.
+      delay = Math.min(delay * 2, 5000);
     }
   }
 
